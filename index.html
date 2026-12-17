@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SANAF B2B PIROJPUR | ডিজিটাল মার্কেটিং এজেন্সি</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#240A50;--royal:#5420A8;--gold:#D8B66A;--bg:#fff}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Hind Siliguri',sans-serif;background:var(--bg);color:var(--deep);line-height:1.6}
+header{background:var(--deep);color:#fff;padding:14px 20px;font-weight:700;border-bottom:3px solid var(--gold)}
+.hero{background:var(--deep);color:#fff;padding:48px 20px}
+.hero h1{font-size:clamp(2rem,8vw,3.2rem);line-height:1.25;max-width:14em}
+.hero p{margin:14px 0 24px;max-width:34em}
+.btn{display:inline-block;background:var(--gold);color:var(--deep);padding:11px 20px;border-radius:6px;font-weight:700;text-decoration:none}
+main,.hero div,header div{max-width:760px;margin-inline:auto}
+main{padding:32px 20px}
+.service{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid #ddd3ee}
+.service h3{font-size:1.1rem}
+.service p{color:var(--royal)}
+.service .btn{white-space:nowrap;padding:8px 14px}
+footer{background:var(--deep);color:#fff;padding:28px 20px;text-align:center}
+footer a{color:var(--gold)}
+</style>
+</head>
+<body>
+<header><div>SANAF B2B PIROJPUR</div></header>
+<section class="hero"><div>
+  <h1>আপনার ব্যবসাকে অনলাইনে এগিয়ে নিন</h1>
+  <p>Facebook Ads, ডিজাইন, সোশ্যাল মিডিয়া ও AI কনটেন্ট সেবা, পিরোজপুর থেকে।</p>
+  <a class="btn" href="#services">সার্ভিস দেখুন</a>
+</div></section>
+<main id="services">
+  <h2>আমাদের সার্ভিস</h2>
+  <div id="list">সার্ভিস লোড হচ্ছে…</div>
+</main>
+<footer>
+  <p>ফোন: <a href="tel:01316235621">01316235621</a></p>
+  <p>ইমেইল: <a href="mailto:shakilshikdar98@gmail.com">shakilshikdar98@gmail.com</a></p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const list = document.getElementById('list');
+
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+
+async function loadServices() {
+  try {
+    const db = window.supabase.createClient(
+      'https://rpwhzkuhzklmmofuqilf.supabase.co',
+      'sb_publishable_I178kGZ3OU8_A7nuYKYPVg_OxTXe0LM'
+    );
+    const { data, error } = await db.from('services')
+      .select('id,name,price').eq('is_active', true).order('id');
+    if (error) throw error;
+    list.textContent = data.length ? '' : 'এখনো কোনো সার্ভিস যোগ করা হয়নি।';
+    for (const s of data) {
+      const row = el('div', '', 'service');
+      const info = el('div');
+      info.append(
+        el('h3', s.name),
+        el('p', Number(s.price) > 0 ? '৳' + s.price : 'দাম জানতে যোগাযোগ করুন')
+      );
+      const link = el('a', 'অর্ডার করুন', 'btn');
+      link.href = 'https://wa.me/8801316235621?text=' +
+        encodeURIComponent('আমি এই সার্ভিসটি নিতে চাই: ' + s.name);
+      row.append(info, link);
+      list.append(row);
+    }
+  } catch (e) {
+    console.error(e);
+    list.textContent = 'সার্ভিস লোড করা যায়নি। পেজটি আবার খুলুন।';
+  }
+}
+loadServices();
+</script>
+</body>
+</html>
